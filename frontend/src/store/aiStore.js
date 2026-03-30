@@ -1,45 +1,13 @@
 import {create} from "zustand"
 import axiosInstance from "../config/axios" 
 
-// export const aiStore=create((set)=>({
-//     messages:[],
-//     loading:false,
-//     error:null,
-
-
-//     sendMessage:async(text)=>{
-//         set((state)=>({
-//             messages:[...state.messages,{role:"user",content:text}],
-//             loading:true,
-//             error:null,
-//         }))
-//         try {
-//             const res=await axiosInstance.post("/chat",{
-//                 message:text
-//             })
-//             set((state)=>({
-//                 messages:[...state.messages,{role:"assistant",content:res.data.response}],
-//                 loading:false,
-//                 error:null,
-//             }))
-//         } catch (error) {
-//             set({
-//                 loading:false,
-//                 error:"somthing went wrong",
-
-//             })
-//             console.log(error)
-//         }
-//     }
-// }))
-
 
 export const aiStore = create((set) => ({
   messages: [],
   loading: false,
   error: null,
 
-  // ---------------- CHAT ----------------
+ 
   sendMessage: async (text) => {
     set((state) => ({
       messages: [...state.messages, { role: "user", content: text }],
@@ -64,7 +32,7 @@ export const aiStore = create((set) => ({
     }
   },
 
-  // ---------------- FILE UPLOAD ----------------
+
   uploadResume: async (file) => {
     set((state) => ({
       messages: [

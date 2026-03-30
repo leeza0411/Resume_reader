@@ -1,39 +1,3 @@
-# from fastapi import FastAPI
-# from pydantic import BaseModel
-# from agent import run_agent
-# from fastapi.middleware.cors import CORSMiddleware
-
-# app = FastAPI()
-
-# app.add_middleware(
-#     CORSMiddleware,
-#     allow_origins=["*"], 
-#     allow_credentials=True,
-#     allow_methods=["*"],
-#     allow_headers=["*"],
-# )
-
-# class Query(BaseModel):
-#     message: str
-
-# @app.get("/")
-# def home():
-#     return {"status": "🚀 AI Resume Analyzer Running"}
-
-# @app.post("/chat")
-# def chat(query: Query):
-#     try:
-#         response = run_agent(query.message)
-#         return {
-#             "success": True,
-#             "response": response
-#         }
-#     except Exception as e:
-#         return {
-#             "success": False,
-#             "error": str(e)
-#         }
-
 
 from fastapi import FastAPI, UploadFile, File   # ✅ add this
 from pydantic import BaseModel

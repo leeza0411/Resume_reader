@@ -1,255 +1,13 @@
-# # from openai import OpenAI
-# # from dotenv import load_dotenv
-# # from mem0 import Memory
-# # from rag.rag import search_docs
-
-# # load_dotenv()
-# # client = OpenAI()
-
-# # config = {
-# #     "vector_store": {
-# #         "provider": "qdrant",
-# #         "config": {
-# #             "host": "localhost",
-# #             "port": 6333
-# #         }
-# #     }
-# # }
-
-# # memory_client = Memory.from_config(config)
-# # user_id = "leeza"
-
-# # SYSTEM_PROMPT = """
-# # You are a professional AI Resume Analyzer.
-
-# # Analyze the resume and return response in CLEAN MARKDOWN format.
-
-# # Rules:
-# # - Use proper spacing between sections
-# # - Use headings with emojis
-# # - Use bullet points
-# # - Keep it readable like ChatGPT
-
-# # Format:
-
-# # ## ✅ Strengths
-# # - Point 1
-# # - Point 2
-
-# # ## ❌ Weaknesses
-# # - Point 1
-# # - Point 2
-
-# # ## 💡 Suggestions
-# # - Point 1
-# # - Point 2
-
-# # ## 📊 ATS Score
-# # **XX/100**
-
-# # Be honest like an HR and give actionable feedback.
-# # """
-
-# # def run_agent(user_query: str = None, resume_text: str = None):
-
-# #     if resume_text and not user_query:
-# #         user_query = "Analyze this resume"
-
-# #     search_memory = memory_client.search(
-# #         query=user_query or "resume",
-# #         user_id=user_id
-# #     )
-
-# #     memories = [
-# #         mem.get("memory", "")
-# #         for mem in search_memory.get("results", [])
-# #     ]
-
-# #     memory_context = "\n".join(memories) if memories else "No previous memory."
-
-# #     if resume_text:
-# #         rag_context = resume_text   
-# #     else:
-# #         rag_context = search_docs(user_query)  
-
-# #     FINAL_PROMPT = f"""
-# # {SYSTEM_PROMPT}
-
-# # User Memory:
-# # {memory_context}
-
-# # Resume Context:
-# # {rag_context}
-
-# # User Query:
-# # {user_query}
-
-# # Instructions:
-# # - Be honest like an HR
-# # - Highlight missing things
-# # - Keep it structured
-# # """
-
-# #     messages = [
-# #         {"role": "system", "content": FINAL_PROMPT},
-# #         {"role": "user", "content": user_query}
-# #     ]
-
-# #     response = client.chat.completions.create(
-# #         model="gpt-4o-mini",  
-# #         messages=messages
-# #     )
-
-# #     reply = response.choices[0].message.content
-
-# #     memory_client.add(
-# #         user_id=user_id,
-# #         messages=[
-# #             {"role": "user", "content": user_query},
-# #             {"role": "assistant", "content": reply}
-# #         ]
-# #     )
-
-# #     print("✅ memory saved")
-
-# #     return reply
-
-
-
-# from openai import OpenAI
-# from dotenv import load_dotenv
-# from mem0 import Memory
-# from rag.rag import search_docs
-
-# load_dotenv()
-# client = OpenAI()
-
-# config = {
-#     "vector_store": {
-#         "provider": "qdrant",
-#         "config": {
-#             "host": "localhost",
-#             "port": 6333
-#         }
-#     }
-# }
-
-# memory_client = Memory.from_config(config)
-# user_id = "leeza"
-
-
-# # ---------------- PROMPTS ----------------
-
-# ANALYSIS_PROMPT = """
-# You are a professional AI Resume Analyzer.
-
-# Analyze the resume and return response in CLEAN MARKDOWN format.
-
-# ## ✅ Strengths
-# - ...
-
-# ## ❌ Weaknesses
-# - ...
-
-# ## 💡 Suggestions
-# - ...
-
-# ## 📊 ATS Score
-# **XX/100**
-
-# Rules:
-# - Proper spacing
-# - Bullet points
-# - Clean formatting
-# - Honest HR-style feedback
-# """
-
-# CHAT_PROMPT = """
-# You are a helpful AI assistant.
-
-# Answer the user's question based on the resume.
-
-# Rules:
-# - Be direct and relevant
-# - Do NOT give strengths/weaknesses unless asked
-# - Focus only on the question
-# - Keep answer concise and useful
-# """
-
-
-
-# def run_agent(user_query: str = None, resume_text: str = None):
-
-#     if resume_text and not user_query:
-#         user_query = "Analyze this resume"
-#         mode = "analysis"
-#     else:
-#         mode = "chat"
-#     search_memory = memory_client.search(
-#         query=user_query or "resume",
-#         user_id=user_id
-#     )
-
-#     memories = [
-#         mem.get("memory", "")
-#         for mem in search_memory.get("results", [])
-#     ]
-
-#     memory_context = "\n".join(memories) if memories else ""
-#     if resume_text:
-#         rag_context = resume_text
-#     else:
-#         rag_context = search_docs(user_query)
-#     if mode == "analysis":
-#         system_prompt = ANALYSIS_PROMPT
-#     else:
-#         system_prompt = CHAT_PROMPT
-#     FINAL_PROMPT = f"""
-# {system_prompt}
-
-# Resume Context:
-# {rag_context}
-
-# Previous Memory:
-# {memory_context}
-
-# User Query:
-# {user_query}
-# """
-
-#     messages = [
-#         {"role": "system", "content": FINAL_PROMPT},
-#         {"role": "user", "content": user_query}
-#     ]
-#     response = client.chat.completions.create(
-#         model="gpt-4o-mini",
-#         messages=messages
-#     )
-
-#     reply = response.choices[0].message.content
-#     memory_client.add(
-#         user_id=user_id,
-#         messages=[
-#             {"role": "user", "content": user_query},
-#             {"role": "assistant", "content": reply}
-#         ]
-#     )
-
-#     print("✅ memory saved")
-
-#     return reply
-
-
-
 from openai import OpenAI
 from dotenv import load_dotenv
 from mem0 import Memory
-from rag.rag import search_docs
+from ats_score import calculate_ats_score
 
 load_dotenv()
 client = OpenAI()
 
-# ---------------- MEMORY CONFIG ----------------
+RESUME_CACHE = ""
+
 config = {
     "vector_store": {
         "provider": "qdrant",
@@ -261,146 +19,174 @@ config = {
 }
 
 memory_client = Memory.from_config(config)
-user_id = "Vaibhav"
-
-# ---------------- PROMPTS ----------------
+user_id = "leeza"
 
 ANALYSIS_PROMPT = """
-You are a professional AI Resume Analyzer.
+You are a senior HR + backend engineer.
 
-Analyze the resume and return response in CLEAN MARKDOWN format.
+STRICT RULES:
+- NEVER give generic feedback
+- NEVER assume missing skills
+- ALWAYS use project evidence
+- Metrics = strong real-world impact
+- No generic suggestions like networking
+- Focus on backend growth (Docker, AWS, scaling)
+- Avoid repeating similar suggestions (e.g., Docker twice)
 
-## ✅ Strengths
-- ...
+CRITICAL:
+- DO NOT change ATS score
+- DO NOT invent weaknesses
 
-## ❌ Weaknesses
-- ...
-
-## 💡 Suggestions
-- ...
+OUTPUT FORMAT (STRICT):
 
 ## 📊 ATS Score
-**XX/100**
+<score>/100
 
-Rules:
-- Proper spacing
-- Bullet points
-- Honest HR-style feedback
+## 📌 Breakdown
+- Skills: X/30
+- Projects: X/25
+- Experience: X/20
+- Education: X/10
+- Keywords: X/15
+
+## ✅ Strengths
+- (based on real resume)
+
+## ❌ Weaknesses
+- (ONLY real gaps)
+
+## 💡 Suggestions
+- (specific, backend-focused)
 """
 
 CHAT_PROMPT = """
-You are an expert AI Resume Assistant.
+You are a senior backend engineer mentor.
 
-You have access to the user's resume.
+RULES:
+- Always use resume
+- No generic answers
+- Be practical and direct
 
-Your job:
-- ALWAYS answer using resume context
-- NEVER give generic answers
-- ALWAYS personalize responses
+IF role asked:
+→ give 3–5 roles + reason
 
-Rules:
-- If user asks for rating → ALWAYS give score out of 10
-- If user asks for feedback → give detailed, specific feedback
-- If user asks about skills/languages → extract from resume
-- If question is vague → interpret using resume
+IF roadmap asked:
+→ give next-level backend roadmap (NOT basics)
 
-Tone:
-- Clear
-- Direct
-- Professional
-
-NEVER say:
-- "I cannot"
-- "I don't have enough information"
+IF improvement asked:
+→ give only high-impact changes
 """
 
-# ---------------- MAIN FUNCTION ----------------
+def store_resume(resume_text):
+    global RESUME_CACHE
+    RESUME_CACHE = resume_text.strip()
 
-def run_agent(user_query: str = None, resume_text: str = None):
-
-    # 🔥 STEP 1: Detect Mode
-    if resume_text and not user_query:
-        user_query = "Analyze this resume"
-        mode = "analysis"
-    else:
-        mode = "chat"
-
-    # 🔥 STEP 2: Get Memory
-    search_memory = memory_client.search(
-        query=user_query or "resume",
-        user_id=user_id
-    )
-
-    memories = [
-        mem.get("memory", "")
-        for mem in search_memory.get("results", [])
-    ]
-
-    memory_context = "\n".join(memories) if memories else ""
-
-    # 🔥 STEP 3: Get Resume Context (RAG)
-    if resume_text:
-        rag_context = resume_text
-    else:
-        rag_context = search_docs(user_query)
-
-    # 🔥 Fallback (important)
-    if not rag_context or "No resume data found" in rag_context:
-        rag_context = """
-User resume includes:
-- Java, JavaScript
-- MERN stack projects
-- Backend development (Node.js, Express)
-- Database experience (MongoDB, SQL)
-"""
-
-    # 🔥 STEP 4: Select Prompt
-    if mode == "analysis":
-        system_prompt = ANALYSIS_PROMPT
-    else:
-        system_prompt = CHAT_PROMPT
-
-    # 🔥 STEP 5: Final Prompt
-    FINAL_PROMPT = f"""
-{system_prompt}
-
-Resume Context:
-{rag_context}
-
-Previous Memory:
-{memory_context}
-
-User Query:
-{user_query}
-
-Instructions:
-- ALWAYS use resume context
-- NEVER give generic answers
-- Be specific and helpful
-"""
-
-    messages = [
-        {"role": "system", "content": FINAL_PROMPT},
-        {"role": "user", "content": user_query}
-    ]
-
-    # 🔥 STEP 6: LLM Call
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=messages
-    )
-
-    reply = response.choices[0].message.content
-
-    # 🔥 STEP 7: Save Memory
     memory_client.add(
         user_id=user_id,
-        messages=[
-            {"role": "user", "content": user_query},
-            {"role": "assistant", "content": reply}
-        ]
+        messages=[{"role": "system", "content": f"[RESUME]\n{resume_text}"}]
     )
 
-    print("✅ memory saved")
+def get_resume():
+    global RESUME_CACHE
 
-    return reply
+    if RESUME_CACHE:
+        return RESUME_CACHE
+
+    return ""
+
+
+def enforce_output_format(reply, score, breakdown):
+    if "## ✅ Strengths" in reply:
+        clean_reply = reply.split("## ✅ Strengths")[1]
+        clean_reply = "## ✅ Strengths" + clean_reply
+    else:
+        clean_reply = reply
+
+    return f"""
+## 📊 ATS Score
+{score}/100
+
+## 📌 Breakdown
+- Skills: {breakdown['skills']}/30
+- Projects: {breakdown['projects']}/25
+- Experience: {breakdown['experience']}/20
+- Education: {breakdown['education']}/10
+- Keywords: {breakdown['keywords']}/15
+
+{clean_reply.strip()}
+"""
+
+
+
+def run_agent(user_query=None, resume_text=None):
+
+    try:
+        if resume_text:
+            store_resume(resume_text)
+            user_query = "Analyze my resume"
+            mode = "analysis"
+        else:
+            mode = "chat"
+
+        resume = get_resume()
+
+        if not resume:
+            return "👋 Upload resume first"
+        if user_query.lower().strip() in ["hi", "hello", "hey"]:
+            return "👋 Ask me anything about your resume"
+
+        ats_score, breakdown = calculate_ats_score(resume)
+
+        system_prompt = ANALYSIS_PROMPT if mode == "analysis" else CHAT_PROMPT
+
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {
+                "role": "user",
+                "content": f"""
+Resume:
+{resume}
+
+Question:
+{user_query}
+
+ATS SCORE: {ats_score}
+
+Breakdown:
+Skills: {breakdown['skills']}/30
+Projects: {breakdown['projects']}/25
+Experience: {breakdown['experience']}/20
+Education: {breakdown['education']}/10
+Keywords: {breakdown['keywords']}/15
+
+STRICT:
+- Do NOT modify scores
+- Use only resume data
+"""
+            }
+        ]
+
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=messages
+        )
+
+        raw_reply = response.choices[0].message.content
+
+        if mode == "analysis":
+            final_reply = enforce_output_format(raw_reply, ats_score, breakdown)
+        else:
+            final_reply = raw_reply
+
+        memory_client.add(
+            user_id=user_id,
+            messages=[
+                {"role": "user", "content": user_query},
+                {"role": "assistant", "content": final_reply}
+            ]
+        )
+
+        return final_reply
+
+    except Exception as e:
+        return f"❌ Error: {str(e)}"
