@@ -25,11 +25,11 @@ def index_resume(file_path: str):
     QdrantVectorStore.from_documents(
         documents=chunks,
         embedding=embedding_model,
-        url="http://localhost:6333",
+        path="qdrant_db_docs",
         collection_name="resume_collection"
     )
 
-    print("✅ Resume indexed successfully")
+    print("Resume indexed successfully")
 
 if __name__ == "__main__":
    index_resume("../resume.pdf")

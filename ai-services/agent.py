@@ -12,8 +12,7 @@ config = {
     "vector_store": {
         "provider": "qdrant",
         "config": {
-            "host": "localhost",
-            "port": 6333
+            "path": "qdrant_db"
         }
     }
 }

@@ -60,6 +60,12 @@ venv/
 # Uploads (important for your project)
 ai-services/uploads/
 
+# Qdrant Vector DB
+ai-services/qdrant_db/
+ai-services/qdrant_db_docs/
+qdrant_db/
+qdrant_db_docs/
+
 # Editor
 .vscode/*
 !.vscode/extensions.json

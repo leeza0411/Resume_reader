@@ -1,5 +1,4 @@
-
-from fastapi import FastAPI, UploadFile, File   # ✅ add this
+from fastapi import FastAPI, UploadFile, File  
 from pydantic import BaseModel
 from agent import run_agent
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,6 +24,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 class Query(BaseModel):
     message: str
+
 
 @app.get("/")
 def home():
